@@ -1,0 +1,331 @@
+:root {
+  --bg: #101418;
+  --panel: #181d24;
+  --panel-2: #1f2530;
+  --border: #2a3140;
+  --text: #e8ecf1;
+  --text-dim: #9aa4b2;
+  --accent: #ff9800;
+  --new: #3fd67a;
+  --existing: #9aa0a6;
+  --danger: #ff5a5f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: var(--accent);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text);
+  margin-right: auto;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.tabs a {
+  text-decoration: none;
+  color: var(--text-dim);
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.tabs a.active {
+  color: var(--text);
+  background: var(--panel-2);
+}
+
+.active-sticker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  width: 100%;
+  justify-content: flex-end;
+}
+
+main#app {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+.hint {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+button {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+button#continueBtn,
+button#saveBtn,
+button#createStickerBtn {
+  background: var(--accent);
+  color: #201400;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.95rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-bottom: 0.5rem;
+}
+
+.canvas-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 0.75rem 0;
+}
+
+.photo-canvas {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  touch-action: manipulation;
+}
+
+.wizard-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.blob-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+.tag {
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.tag.new {
+  background: rgba(63, 214, 122, 0.2);
+  color: var(--new);
+}
+
+.tag.existing {
+  background: rgba(154, 160, 166, 0.2);
+  color: var(--existing);
+}
+
+.form-row {
+  margin-bottom: 0.5rem;
+}
+
+.reading-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.quadrant-label {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.shot-card {
+  display: flex;
+  gap: 0.75rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.6rem;
+  margin-bottom: 0.6rem;
+  cursor: pointer;
+}
+
+.shot-card img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.shot-card.expanded img {
+  width: 160px;
+  height: 160px;
+}
+
+.shot-info {
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.shot-date {
+  color: var(--text-dim);
+  font-size: 0.75rem;
+}
+
+.shot-note {
+  font-style: italic;
+  color: var(--text-dim);
+}
+
+.delete-btn {
+  align-self: flex-start;
+  margin-top: 0.35rem;
+  border-color: var(--danger);
+  color: var(--danger);
+  font-size: 0.75rem;
+  padding: 0.2rem 0.5rem;
+}
+
+.trend-svg {
+  width: 100%;
+  max-width: 340px;
+  display: block;
+  margin: 0 auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.axis-line {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.axis-label {
+  fill: var(--text-dim);
+  font-size: 9px;
+}
+
+.trend-dot {
+  fill: var(--accent);
+  fill-opacity: 0.8;
+  cursor: pointer;
+}
+
+.stats-list {
+  list-style: none;
+  padding: 0;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+.settings-section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.sticker-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.sticker-row.active em {
+  color: var(--new);
+  font-style: normal;
+}
+
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+}
+
+.template-editor {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.delete-template {
+  border-color: var(--danger);
+  color: var(--danger);
+}
