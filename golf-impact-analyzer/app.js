@@ -198,8 +198,8 @@ function canvasEventToPixel(canvas, evt) {
 function renderCaptureStep(wrap, template) {
   wrap.innerHTML = `
     <h2>1. Photograph the sticker</h2>
-    <p class="hint">Take a photo of the impact sticker, held roughly straight-on to the camera.</p>
-    <input type="file" accept="image/*" capture="environment" id="photoInput">
+    <p class="hint">Take a new photo of the impact sticker, or choose one from your photo library.</p>
+    <input type="file" accept="image/*" id="photoInput">
   `;
   wrap.querySelector('#photoInput').addEventListener('change', async (e) => {
     const file = e.target.files[0];
