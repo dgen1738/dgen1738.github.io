@@ -1,4 +1,4 @@
-import * as imaging from './imaging.js?v=2';
+import * as imaging from './imaging.js?v=3';
 
 // ---------- storage ----------
 
@@ -199,16 +199,25 @@ function renderCaptureStep(wrap, template) {
   wrap.innerHTML = `
     <h2>1. Photograph the sticker</h2>
     <p class="hint">Take a new photo of the impact sticker, or choose one from your photo library.</p>
-    <input type="file" accept="image/*" id="photoInput">
+    <div class="capture-buttons">
+      <label class="file-button" for="cameraInput">Take Photo</label>
+      <input type="file" accept="image/*" capture="environment" id="cameraInput" class="visually-hidden">
+      <label class="file-button" for="libraryInput">Choose from Library</label>
+      <input type="file" accept="image/*" id="libraryInput" class="visually-hidden">
+    </div>
   `;
-  wrap.querySelector('#photoInput').addEventListener('change', async (e) => {
+
+  const onPhotoChosen = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
     const img = await loadImageFile(file);
     setupWorkingCanvas(img);
     newShotState.step = 'calibrate';
     renderNewShotStep(wrap, template);
-  });
+  };
+
+  wrap.querySelector('#cameraInput').addEventListener('change', onPhotoChosen);
+  wrap.querySelector('#libraryInput').addEventListener('change', onPhotoChosen);
 }
 
 function redrawCalibrationOverlay() {
