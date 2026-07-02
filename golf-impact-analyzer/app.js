@@ -1,4 +1,4 @@
-import * as imaging from './imaging.js';
+import * as imaging from './imaging.js?v=2';
 
 // ---------- storage ----------
 
